@@ -37,6 +37,10 @@ Once `build.yaml` is configured they way you wish, you can issue `jedi_bundle` a
 jedi_bundle clone configure build.yaml
 ```
 
+If you see a message such as:
+`ABORT JediBundle: No matching branch for 'jedicmake' was found in any organizations. ABORTING... `
+It means that the git clone command failed, which may be due to expired or incorrectly configured git credentials, or you may not have access to that repository.
+
 6) Then proceed building JEDI using a compute node. First, request interactive nodes with the following: (Note: 1 hour could be insufficient if Discover IO load is high. If that is the case simply request interactive nodes again and submit `make` command with the proper modules loaded):
 
 ``` bash
