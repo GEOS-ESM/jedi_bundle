@@ -15,22 +15,18 @@ jobs:
     steps:
       # Setup Python
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
-      # Update conda
-      - name: Update conda
-        run: conda update -n base -c defaults conda
-
       # Install pycodestyle
       - name: Install pycodestyle
-        run: conda install -c conda-forge pycodestyle
+        run: pip install pycodestyle
 
       # Clone the code repo
       - name: Clone code repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       # Run python codestyle
       - name: Run python codestyle
-        run: $CONDA/bin/python3 pycodestyle_run.py
+        run: python pycodestyle_run.py
